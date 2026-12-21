@@ -10,6 +10,7 @@ const WORKFLOWS = [
   ".github/workflows/ci.yml",
   ".github/workflows/release.yml",
   ".github/workflows/bootstrap.yml",
+  ".github/workflows/live.yml",
 ];
 
 async function dockerfileDeno() {
