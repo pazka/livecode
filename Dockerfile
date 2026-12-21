@@ -1,7 +1,7 @@
 # livecode — one static binary (deno compile) in a distroless image, uid 10001. Box contract rules 1–4, 12.
 # Base images pinned by digest (Dependabot keeps them fresh, with a cooldown).
 
-FROM denoland/deno:debian-2.9.8@sha256:a0d88a7fcbd44f062cba2748e19df67d30290ad12aa203c7c1e0b12462c483f0 AS build
+FROM denoland/deno:debian-2.9.9@sha256:e67caa938875cd44bfa65eb1eca61b5a3f8468da63180d0bdbec293523af3458 AS build
 WORKDIR /src
 # Dependencies first (frozen lockfile, minimum age, no install scripts — see deno.json / .npmrc).
 # The optional `ca` secret is only for builders behind a TLS-intercepting proxy; CI does not use it.
