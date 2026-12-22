@@ -26,12 +26,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Install Deno 2.9.8 (pinned, checksum-verified)
+      - name: Install Deno 2.9.9 (pinned, checksum-verified)
         run: |
           set -euo pipefail
-          url=https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-unknown-linux-gnu.zip
+          url=https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-unknown-linux-gnu.zip
           curl -fsSL -o /tmp/deno.zip "$url"
-          echo "e890975bc2549807bbcc0b584ffafda72cc7c93349dd99c80483dd784f6c4609  /tmp/deno.zip" | sha256sum -c -
+          echo "96d071a7efe3104f3aab665ea4cfd7be8268a9b0e1ecdb4648b0108da91dd909  /tmp/deno.zip" | sha256sum -c -
           sudo unzip -o -q /tmp/deno.zip -d /usr/local/bin && deno --version
       - run: deno ci            # frozen lockfile, minimum dependency age, no install scripts
       - run: deno task build    # front-end bundle embedded into the server
@@ -57,12 +57,12 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v7
-      - name: Install Deno 2.9.8 (pinned, checksum-verified)
+      - name: Install Deno 2.9.9 (pinned, checksum-verified)
         run: |
           set -euo pipefail
-          url=https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-unknown-linux-gnu.zip
+          url=https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-unknown-linux-gnu.zip
           curl -fsSL -o /tmp/deno.zip "$url"
-          echo "e890975bc2549807bbcc0b584ffafda72cc7c93349dd99c80483dd784f6c4609  /tmp/deno.zip" | sha256sum -c -
+          echo "96d071a7efe3104f3aab665ea4cfd7be8268a9b0e1ecdb4648b0108da91dd909  /tmp/deno.zip" | sha256sum -c -
           sudo unzip -o -q /tmp/deno.zip -d /usr/local/bin && deno --version
       - uses: docker/setup-buildx-action@v4
 

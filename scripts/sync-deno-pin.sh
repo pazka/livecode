@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Carry the Deno version of the Dockerfile's build-stage base image (the line Dependabot bumps) to every
-# other pin: the denort ADD (URL + --checksum), the Deno installs in ci/release/screenshot workflows
+# other pin: the denort ADD (URL + --checksum), the Deno installs in ci/release/bootstrap/live workflows
 # (URL + sha256 + step name) and DEPLOY.md. Checksums come from Deno's own release assets (*.sha256sum).
 # Then run `deno task test`: tests/pins_test.ts must pass.
 #
@@ -27,7 +27,7 @@ sed -i \
   -e "s/Deno $o/Deno $new/g" \
   -e "s/$old_deno_sum/$deno_sum/g" \
   -e "s/$old_denort_sum/$denort_sum/g" \
-  Dockerfile .github/workflows/ci.yml .github/workflows/release.yml .github/workflows/bootstrap.yml DEPLOY.md
+  Dockerfile .github/workflows/ci.yml .github/workflows/release.yml .github/workflows/bootstrap.yml .github/workflows/live.yml DEPLOY.md
 
 echo "Deno $old -> $new"
 echo "  deno.zip   $deno_sum"
