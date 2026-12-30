@@ -37,6 +37,8 @@ jobs:
       - run: deno task build    # front-end bundle embedded into the server
       - run: deno task check
       - run: deno task test
+      - name: Release pipeline tests (version guard of release.yml; need git, so not in the image build)
+        run: node --test .github/release/version.test.mjs
       - name: e2e (headless Chrome, software GL)
         run: |
           SCREENSHOT_DIR=/tmp/shots REPORT_FILE=/tmp/shots/editing-report.txt \
